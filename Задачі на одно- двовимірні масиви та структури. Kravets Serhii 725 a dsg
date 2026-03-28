@@ -1,0 +1,136 @@
+#include <iostream>
+#include <cstdlib>
+#include <windows.h>
+using namespace std;
+int main()
+{
+    setlocale(LC_ALL, "ukr");
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    int a;
+m:
+    cout << "введіть номер завдання від 1 до 6: ";
+    cin >> a;
+    switch (a) {
+    case 1: {
+        cout << "Створити масив з 10 цілих чисел, заповнити його з клавіатури, вивести всі елементи масиву та знайти суму всіх елементів." << endl;
+        int arr[10];
+        int sum = 0;
+        for (int i = 0; i < 10;i++) {
+            cout << "введіть елемент масиву номер " << i << " : ";
+            cin >> arr[i];
+        }
+        cout << endl;
+        for (int i = 0; i < 10;i++) {
+            cout << arr[i] << endl;
+            sum = sum + arr[i];
+        }
+        cout << endl << "сума всіх елементів масиву :" << sum << endl;
+        goto m;
+    }
+    case 2: {
+        cout << "Дано масив з 15 цілих чисел, знайти мінімальний і максимальний елементи масиву та визначити їхні індекси." << endl;
+        int arr[15];
+        int max = -10;
+        int min = 20;
+        int index_min = 0;
+        int index_max = 0;
+        for (int i = 0; i < 10;i++) {
+
+            arr[i] = rand() % 10;
+            cout << arr[i] << endl;
+            if (arr[i] > max) {
+                max = arr[i];
+                index_max = i;
+            }
+            if (arr[i] < min) {
+                min = arr[i];
+                index_min = i;
+            }
+        }
+        cout << endl << "максимальний елемент масиву :" << max << " індекс максимального елемента: " << index_max << endl;
+        cout << endl << "мінімальний елемент масиву :" << min << " індекс мінімального елемента: " << index_min << endl;
+        goto m;
+    }
+    case 3: {
+        cout << "Дано масив з 20 цілих чисел, визначити кількість парних та непарних елементів." << endl;
+        int arr[20];
+        int par=0;
+        int npar =0;
+        for (int i = 0; i < 10;i++) {
+
+            arr[i] = rand() % 10;
+            cout << arr[i] << endl;
+            if (arr[i]%2==0) {
+                par++;
+            }
+            if (arr[i] % 2 != 0) {
+                npar++;
+            }
+        }
+        cout << endl << "к-ть парних елементів масиву :" << par << endl;
+        cout << endl << "к-ть непарних елементів масиву :" << npar << endl;
+        goto m;
+    }
+    case 4: {
+        cout << "Дано масив з 10 елементів, змінити порядок елементів на зворотний без використання додаткового масиву." << endl;
+        int arr[10];
+        cout << endl << "початковий вивід елементів масиву :" << endl;
+        for (int i = 0; i < 10;i++) {
+
+            arr[i] = rand() % 10;
+            cout << arr[i] <<" ";
+        }
+        cout << endl << "обернений вивід елементів масиву :" << endl;
+        for (int i = 9; i > -1; i--) {
+
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+        goto m;
+    }
+    case 5: {
+        cout << "Дано масив з 10 цілих чисел і деяке число X, видалити всі входження X, зсунувши елементи масиву вліво, та вивести оновлений масив." << endl;
+        int arr[10];
+        int x = 0;
+        cout << endl << "початковий вивід елементів масиву :" << endl;
+        for (int i = 0; i < 10;i++) {
+
+            arr[i] = rand() % 10;
+            cout << arr[i] << " ";
+        }
+        cout <<endl<< "введіть елемент для видалення з масиву 0-9: ";
+        cin >> x;
+        cout << endl << "вивід елементів масиву з видаленням :" << endl;
+        for (int i = 0; i < 10; i++) {
+            if (arr[i] == x){
+                arr[i] = 0;
+        }
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+        goto m;
+    }
+    case 6: {
+        cout << "Створити двовимірний масив розміром 3 на 3, заповнити його з клавіатури та вивести у вигляді матриці." << endl;
+        int arr[3][3];
+        int x = 0;
+        for (int i = 0; i < 3;i++) {
+            for (int j = 0; j < 3; j++) {
+                cout << "введіть елемент масиву номер " << i << j <<" : ";
+                cin >> arr[i][j];
+}
+        }
+        cout << endl << "виведення матриці 3 на 3: "<<endl;
+        
+        for (int i = 0; i < 3;i++) {
+            cout << endl;
+            for (int j = 0; j < 3; j++) {
+                cout << arr[i][j] <<" ";
+            }
+        }
+        cout << endl;
+        goto m;
+    }
+}
+}
